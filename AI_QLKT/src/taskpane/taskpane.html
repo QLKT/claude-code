@@ -1,0 +1,94 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Assistant
+        for Word 2019</title>
+
+    <!-- Office JavaScript API -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+    <!-- Fluent UI Fabric -->
+    <link rel="stylesheet"
+        href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css" />
+
+    <!-- Template styles -->
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="ms-font-m ms-welcome ms-Fabric">
+    <header class="ms-welcome__header ms-bgColor-neutralLighter">
+        <img width="90" height="90" src="../../assets/logo 2025 ko ten.png" alt="AI" title="AI Assistant" />
+        <h1 class="ms-font-su">Trợ lý AI SISP</h1>
+    </header>
+
+    <section id="sideload-msg" class="ms-welcome__main">
+        <h2 class="ms-font-xl">⚠️ Add-in không được load đúng cách.</h2>
+        <p>Vui lòng <a target="_blank"
+                href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing">Reload</a>
+            add-in này để tiếp tục.</p>
+    </section>
+
+    <main id="app-body" class="ms-welcome__main" style="display: none;">
+        <h2 class="ms-font-l">📝 (c)2026 Viết bởi P.QLKT, ĐT & HTQT</h2>
+
+        <!-- Ô Nhập Liệu - Đặt ở tầng cao nhất có thể -->
+        <div class="input-container">
+            <label class="ms-Label"><strong>Cách 1 (Khuyên dùng):</strong> Bôi đen văn bản trong Word và nhấn "Tạo Nội
+                Dung".</label>
+        </div>
+        <div><label class="ms-Label" style="margin-top: 5px;">
+                <strong>Cách 2:</strong> Dán (Paste) nội dung vào ô dưới:</label>
+        </div>
+        <textarea id="user-input" class="standard-textarea"
+            placeholder="Dán yêu cầu của bạn vào đây (KHÔNG gõ trực tiếp nếu bị lỗi tiếng Việt)..." rows="8"
+            autocomplete="off" spellcheck="false" lang="vi"></textarea>
+        </div>
+
+        <!-- Nút bấm -->
+        <div class="button-container">
+            <button id="generate-btn" class="ms-Button ms-Button--primary">
+                <span class="ms-Button-label">✨ Tạo Nội Dung</span>
+            </button>
+            <button id="insert-api-btn" class="ms-Button">
+                <span class="ms-Button-label">🔌 Thử Kết Nối</span>
+            </button>
+        </div>
+
+        <!-- Thông báo -->
+        <div id="status-msg"></div>
+
+        <!-- Instructions -->
+        <section
+            style="margin-top: 20px; padding: 12px; background-color: #f5f5f5; border-left: 4px solid #0078d4; border-radius: 4px;">
+            <h3 class="ms-font-m">📌 Hướng Dẫn Sử Dụng:</h3>
+            <ol>
+                <li>Bôi đen lệnh hoặc paste nội dung muốn tạo trong hộp text</li>
+                <li>Nhấp nút "Tạo Nội Dung"</li>
+                <li>Kết quả sẽ được chèn vào cuối tài liệu này</li>
+                <li>Nếu lỗi, kiểm tra xem Ollama có đang chạy không</li>
+            </ol>
+        </section>
+
+        <!-- Settings -->
+        <section style="margin-top: 15px; padding: 12px; background-color: #e8f4f8; border-radius: 4px;">
+            <h3 class="ms-font-m">⚙️ Cấu Hình API:</h3>
+            <p><strong>API Endpoint:</strong>
+                http://localhost:11434/api/generate</p>
+            <p><strong>Model:</strong>
+                coney_/gpt-oss_claude-sonnet4.6</p>
+            <p><strong>Max Tokens:</strong> 200</p>
+        </section>
+        </section>
+    </main>
+
+    <!-- Load the taskpane script -->
+    <script src="taskpane.js"></script>
+</body>
+
+</html>
